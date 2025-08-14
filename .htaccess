@@ -1,0 +1,16 @@
+# Prevent directory listing
+Options -Indexes
+
+# Set default index file for root and folders
+DirectoryIndex index.php index.html
+
+# Redirect root to /pages/index.php
+RewriteEngine On
+RewriteCond %{REQUEST_URI} ^/?$
+RewriteRule ^$ pages/index.php [L]
+
+# If you want all requests to go through pages/index.php (like a SPA)
+# Uncomment below:
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ pages/index.php [L]
